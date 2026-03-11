@@ -653,4 +653,9 @@ def main():
     app.run_polling(drop_pending_updates=True)
 
 if __name__ == "__main__":
-    main()
+    while True:
+        try:
+            main()
+        except Exception as e:
+            print(f"[CRASH] Bot crashed: {e} - Restarting in 5s...")
+            time.sleep(5)
