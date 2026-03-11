@@ -630,10 +630,12 @@ async def cmd_mchk(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     threading.Thread(target=run_mass_check, daemon=True).start()
 
 
-def main():
+async def main():
     if not BOT_TOKEN:
         print("[ERROR] BOT_TOKEN env variable not set!")
         return
+
+    import asyncio as _asyncio
 
     app = Application.builder().token(BOT_TOKEN).build()
 
@@ -650,12 +652,18 @@ def main():
     app.add_handler(CommandHandler("stop", cmd_stop))
 
     print("[+] Bot started...")
-    app.run_polling(drop_pending_updates=True)
+    await app.initialize()
+    await app.start()
+    await app.updater.start_polling(drop_pending_updates=True)
+    print("[+] Polling active. Running forever...")
+    await _asyncio.Event().wait()
+
+import asyncio as _asyncio_main
 
 if __name__ == "__main__":
     while True:
         try:
-            main()
+            _asyncio_main.run(main())
         except Exception as e:
             print(f"[CRASH] Bot crashed: {e} - Restarting in 5s...")
             time.sleep(5)
