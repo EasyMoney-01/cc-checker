@@ -1,0 +1,11 @@
+services:
+  - type: worker
+    name: cc-checker-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        value: ""
+      - key: OWNER_ID
+        value: ""
